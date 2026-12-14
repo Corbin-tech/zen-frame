@@ -5,8 +5,6 @@ import { permission, requestPermission } from "../lib/notifications";
 import { loadJson, saveJson } from "../lib/storage";
 import { applyAccentFavicon } from "../lib/favicon";
 
-export { CONFETTI_TRIGGERS, type Milestone };
-
 // Preferences, saved under "settings" in localStorage. The inline script in
 // Layout.astro applies accent, font, and text size before the page paints;
 // the matching CSS lives in src/styles/preferences.css.
@@ -119,7 +117,7 @@ const ZEN_BACKGROUNDS = [
 ] as const;
 
 // Buffer multiplied onto task estimates when scheduling blocks (time-blindness cushion)
-export const ESTIMATE_BUFFERS = [
+const ESTIMATE_BUFFERS = [
   { id: 1, label: "1× (exact)" },
   { id: 1.25, label: "1.25× (+25%)" },
   { id: 1.5, label: "1.5× (+50%)" }
@@ -147,7 +145,7 @@ type TextSize = typeof TEXT_SIZES[number]["id"];
 type TimerStyle = typeof TIMER_STYLES[number]["id"];
 type NavLayout = typeof NAV_LAYOUTS[number]["id"];
 type ZenBackground = typeof ZEN_BACKGROUNDS[number]["id"];
-export type EstimateBuffer = typeof ESTIMATE_BUFFERS[number]["id"];
+type EstimateBuffer = typeof ESTIMATE_BUFFERS[number]["id"];
 
 interface Settings {
   name: string;
