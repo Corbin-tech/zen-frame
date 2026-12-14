@@ -66,11 +66,6 @@ export function formatMonth(month: string, options: Intl.DateTimeFormatOptions =
   return fromDateKey(`${month}-01`).toLocaleDateString(undefined, options);
 }
 
-// Days with any finished task or focus session
-export function activeDays(completions: Completion[], sessions: FocusSession[]): Set<string> {
-  return new Set([...completions.map(record => dayOf(record.at)), ...sessions.map(session => dayOf(session.completedAt))]);
-}
-
 // Zen Frame keeps no streaks (see /principles): days are counted as a total, never as a
 // run that can break. Insights, the dashboard and the monthly story all use these totals.
 
