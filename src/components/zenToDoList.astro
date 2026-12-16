@@ -159,10 +159,9 @@ import ZenCompanion from './ZenCompanion.astro';
     x-data="zenTodoList"
     x-cloak
     class="relative isolate overflow-hidden w-full max-w-4xl mx-auto rounded-2xl p-6"
-    x-bind:class="$store.settings.zenBackground === 'desk' && 'pt-32'"
+    x-bind:class="$store.settings.zenBackground === 'desk' ? 'pt-32' : !['none', 'glow'].includes($store.settings.zenBackground) && 'max-sm:pt-28'"
 >
-    <!-- The garden gets a small open vista above the frosted task surface, so its stones
-         and pine stay visible instead of hiding behind the task or quote on tall screens. -->
+    <!-- Leave an open vista above the frosted task surface for the garden and mobile scenes. -->
     <div class="flex flex-col items-center justify-center">
         <!-- Current Todo Display: the next step on the left, the focus timer on the right -->
         <div 
