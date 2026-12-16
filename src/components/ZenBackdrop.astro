@@ -1,6 +1,8 @@
 ---
 import ZenGarden from './ZenGarden.astro';
 
+const sceneClass = 'zen-backdrop-scene absolute inset-0 w-full h-full stroke-none';
+
 // Moving scenes behind Zen mode, picked in Settings (zenBackground in settingsStore.ts).
 // Each is an SVG (or radial-gradient glow) that fills the card and animates gently without
 // pulling focus or running expensive per-frame SVG Gaussian blur filters.
@@ -231,11 +233,19 @@ const wingDown = 'M-12 2 Q-6 4 0 0 Q6 4 12 2';
                 this.pageHidden = document.visibilityState === 'hidden';
                 this.sync();
             };
-            this.motionQuery.addEventListener('change', this.motionListener);
+            if (this.motionQuery.addEventListener) {
+                this.motionQuery.addEventListener('change', this.motionListener);
+            } else {
+                this.motionQuery.addListener(this.motionListener);
+            }
             document.addEventListener('visibilitychange', this.visibilityListener);
         },
         destroy() {
-            this.motionQuery.removeEventListener('change', this.motionListener);
+            if (this.motionQuery.removeEventListener) {
+                this.motionQuery.removeEventListener('change', this.motionListener);
+            } else {
+                this.motionQuery.removeListener(this.motionListener);
+            }
             document.removeEventListener('visibilitychange', this.visibilityListener);
             clearTimeout(this.resumeTimer);
         },
@@ -274,6 +284,7 @@ const wingDown = 'M-12 2 Q-6 4 0 0 Q6 4 12 2';
         }
     }"
     x-init="$watch('activeTab', tab => setTab(tab === 'zenmode'))"
+    x-bind:data-scene="$store.settings.zenBackground"
     x-bind:class="[paused && 'zen-backdrop-held', phase === 'active' ? 'opacity-100' : 'opacity-0']"
     x-on:settings-panel.window="setSettings($event.detail.open)"
     x-on:zen-confetti.window="setConfetti($event.detail.active)"
@@ -294,7 +305,7 @@ const wingDown = 'M-12 2 Q-6 4 0 0 Q6 4 12 2';
 
     <!-- Koi pond: koi circling under lily pads, light through the water, calm ripples -->
     <template x-if="$store.settings.zenBackground === 'koi'">
-        <svg class="absolute inset-0 w-full h-full stroke-none" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" x-init="(still || paused) && $el.pauseAnimations()">
+        <svg class={sceneClass} viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" x-init="(still || paused) && $el.pauseAnimations()">
             <defs>
                 <linearGradient id="zb-water" x1="0" y1="0" x2="0.4" y2="1">
                     <stop offset="0" class="[stop-color:#d8efe9] dark:[stop-color:#0d3b44]" />
@@ -402,7 +413,7 @@ const wingDown = 'M-12 2 Q-6 4 0 0 Q6 4 12 2';
 
     <!-- Swirly night: turning spirals, twinkling stars, a crescent moon. Deep indigo-pine night in dark mode, muted twilight in light mode. -->
     <template x-if="$store.settings.zenBackground === 'swirly'">
-        <svg class="absolute inset-0 w-full h-full stroke-none" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" x-init="(still || paused) && $el.pauseAnimations()">
+        <svg class={sceneClass} viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" x-init="(still || paused) && $el.pauseAnimations()">
             <defs>
                 <linearGradient id="zb-night" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" class="[stop-color:#bfc8e8] dark:[stop-color:#0b1530]" />
@@ -477,7 +488,7 @@ const wingDown = 'M-12 2 Q-6 4 0 0 Q6 4 12 2';
 
     <!-- Birds: small flocks gliding across a soft sky, radial-soft clouds drifting -->
     <template x-if="$store.settings.zenBackground === 'birds'">
-        <svg class="absolute inset-0 w-full h-full stroke-none" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" x-init="(still || paused) && $el.pauseAnimations()">
+        <svg class={sceneClass} viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" x-init="(still || paused) && $el.pauseAnimations()">
             <defs>
                 <linearGradient id="zb-sky" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" class="[stop-color:#cde3f5] dark:[stop-color:#0e1929]" />
@@ -538,7 +549,7 @@ const wingDown = 'M-12 2 Q-6 4 0 0 Q6 4 12 2';
 
     <!-- Rainy window: looking out through a paned window at a rainy street, water running down the glass -->
     <template x-if="$store.settings.zenBackground === 'rain'">
-        <svg class="absolute inset-0 w-full h-full stroke-none" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" x-init="(still || paused) && $el.pauseAnimations()">
+        <svg class={sceneClass} viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" x-init="(still || paused) && $el.pauseAnimations()">
             <defs>
                 <linearGradient id="zb-overcast" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" class="[stop-color:#b2becd] dark:[stop-color:#0f1926]" />
@@ -680,7 +691,7 @@ const wingDown = 'M-12 2 Q-6 4 0 0 Q6 4 12 2';
 
     <!-- Fireflies: a meadow at dusk, fireflies wandering and glowing over swaying grass -->
     <template x-if="$store.settings.zenBackground === 'fireflies'">
-        <svg class="absolute inset-0 w-full h-full stroke-none" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" x-init="(still || paused) && $el.pauseAnimations()">
+        <svg class={sceneClass} viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" x-init="(still || paused) && $el.pauseAnimations()">
             <defs>
                 <linearGradient id="zb-dusk" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" class="[stop-color:#f2cfa9] dark:[stop-color:#081620]" />
@@ -737,7 +748,7 @@ const wingDown = 'M-12 2 Q-6 4 0 0 Q6 4 12 2';
 
     <!-- Aurora: feathered gradient curtains rippling smoothly with zero feGaussianBlur filter passes -->
     <template x-if="$store.settings.zenBackground === 'aurora'">
-        <svg class="absolute inset-0 w-full h-full stroke-none" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" x-init="(still || paused) && $el.pauseAnimations()">
+        <svg class={sceneClass} viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" x-init="(still || paused) && $el.pauseAnimations()">
             <defs>
                 <linearGradient id="zb-arctic" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" class="[stop-color:#c9e0ea] dark:[stop-color:#05101c]" />
@@ -833,7 +844,7 @@ const wingDown = 'M-12 2 Q-6 4 0 0 Q6 4 12 2';
 
     <!-- Sakura: cherry blossom petals drifting and tumbling down past a flowering branch -->
     <template x-if="$store.settings.zenBackground === 'sakura'">
-        <svg class="absolute inset-0 w-full h-full stroke-none" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" x-init="(still || paused) && $el.pauseAnimations()">
+        <svg class={sceneClass} viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" x-init="(still || paused) && $el.pauseAnimations()">
             <defs>
                 <linearGradient id="zb-blossom-sky" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" class="[stop-color:#f9e6ee] dark:[stop-color:#171329]" />
@@ -892,6 +903,38 @@ const wingDown = 'M-12 2 Q-6 4 0 0 Q6 4 12 2';
 <style is:global>
     .zen-backdrop {
         contain: layout paint;
+    }
+
+    @media (max-width: 639px) {
+        .zen-backdrop[data-scene="koi"] { --scene-light: #aedcd3; --scene-dark: #07232a; }
+        .zen-backdrop[data-scene="swirly"] { --scene-light: #8f9ccb; --scene-dark: #0b132e; }
+        .zen-backdrop[data-scene="birds"] { --scene-light: #b3c5df; --scene-dark: #171734; }
+        .zen-backdrop[data-scene="rain"] { --scene-light: #e9e0d1; --scene-dark: #1f1a17; }
+        .zen-backdrop[data-scene="fireflies"] { --scene-light: #b2c294; --scene-dark: #0d2621; }
+        .zen-backdrop[data-scene="aurora"] { --scene-light: #e2ecf1; --scene-dark: #04111c; }
+        .zen-backdrop[data-scene="sakura"] { --scene-light: #d9c4e2; --scene-dark: #201835; }
+
+        .zen-backdrop {
+            background-color: var(--scene-light, transparent);
+        }
+        .dark .zen-backdrop {
+            background-color: var(--scene-dark, transparent);
+        }
+
+        /* Frame the artwork by width, not by the height of the task and quote below it. */
+        .zen-backdrop-scene {
+            max-height: 80vw;
+            -webkit-mask-image: linear-gradient(black 75%, transparent);
+            mask-image: linear-gradient(black 75%, transparent);
+        }
+        @supports (aspect-ratio: 5 / 4) {
+            .zen-backdrop-scene {
+                height: auto;
+                aspect-ratio: 5 / 4;
+                max-height: 100%;
+                bottom: auto;
+            }
+        }
     }
 
     /* Soft glow: radial-gradient orbs harmonized with the active accent + Warmth (zero blur pass) */
